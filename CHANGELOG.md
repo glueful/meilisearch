@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-03
+
 ### Added
 - **`meilisearch.routes.enabled` route switch** (`MEILISEARCH_ROUTES_ENABLED`, default on) for the
   extension's HTTP routes (the `/api/search` search and status endpoints). Switching it off removes
