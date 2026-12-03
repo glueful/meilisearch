@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-03
+
+### Added
+- **`meilisearch.routes.enabled` route switch** (`MEILISEARCH_ROUTES_ENABLED`, default on) for the
+  extension's HTTP routes (the `/api/search` search and status endpoints). Switching it off removes
+  all of the extension's HTTP routes while keeping its services and container bindings, for hosts
+  that mount their own API. It is a framework route switch declared in the provider's `register()`,
+  so its value is part of the cached route table's signature: flipping it in config or `.env`
+  rebuilds the table rather than serving stale routes.
+
+### Upgrade notes
+- Requires `glueful/framework` ^1.96.0 (route switches).
+- No behaviour change by default: the routes stay registered.
+
 ## [2.0.0] - 2026-09-22
 
 ### Changed (breaking)

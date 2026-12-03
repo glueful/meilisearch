@@ -22,6 +22,18 @@ use Glueful\Permissions\Catalog\Permission;
  */
 class MeilisearchProvider extends ServiceProvider
 {
+    /**
+     * The route switch src/routes.php gates on: `config key => default`, matching config/meilisearch.php.
+     * A switch (not `if (config(...))` around loadRoutesFrom()) puts the value in the cached route
+     * table's signature, so flipping it in config or `.env` rebuilds the table instead of serving
+     * stale routes.
+     *
+     * @var array<string, bool>
+     */
+    public const ROUTE_SWITCHES = [
+        'meilisearch.routes.enabled' => true,
+    ];
+
     private static ?string $cachedVersion = null;
 
     /**
@@ -115,6 +127,9 @@ class MeilisearchProvider extends ServiceProvider
     public function register(ApplicationContext $context): void
     {
         $this->mergeConfig('meilisearch', require __DIR__ . '/../config/meilisearch.php');
+        foreach (self::ROUTE_SWITCHES as $key => $default) {
+            $this->declareRouteSwitch($key, $default);
+        }
     }
 
     /**
@@ -134,7 +149,7 @@ class MeilisearchProvider extends ServiceProvider
             error_log('[Meilisearch] Failed to register metadata: ' . $e->getMessage());
         }
 
-        // Load HTTP routes for search endpoints
+        // Load HTTP routes for search endpoints (routes.php gates itself on `meilisearch.routes.enabled`)
         try {
             $this->loadRoutesFrom(__DIR__ . '/routes.php');
         } catch (\Throwable $e) {
