@@ -126,6 +126,10 @@ MEILISEARCH_KEY=your-master-key
 # Index prefix (optional, useful for multi-tenant or staging/production separation)
 MEILISEARCH_PREFIX=myapp_
 
+# HTTP routes (/api/search). Route switch, default true: false registers none of them
+# (services stay available), e.g. when the host mounts its own API.
+MEILISEARCH_ROUTES_ENABLED=true
+
 # HTTP search routes are deny-by-default. Add index names without prefix.
 MEILISEARCH_ALLOWED_INDEXES=posts,parps,entities
 

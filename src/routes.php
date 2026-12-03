@@ -21,6 +21,12 @@ use Glueful\Routing\Router;
 
 /** @var Router $router Router instance injected by RouteManifest::load() */
 
+// Framework route switch (declared by the provider, part of the cached route table's signature):
+// off registers none of this extension's routes.
+if (!$router->routeSwitchEnabled('meilisearch.routes.enabled')) {
+    return;
+}
+
 $router->group(['prefix' => '/api/search', 'middleware' => ['auth']], function (Router $router) {
 
     // Universal search across an allowlisted index
